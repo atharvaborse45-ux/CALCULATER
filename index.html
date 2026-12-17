@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>Android Calculator</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <h1>Calculator</h1>
+          <p>Simple and smart</p>
+        </div>
+      </div>
+      <button class="history-button" data-action="history" aria-label="Show history">↶</button>
+    </header>
+
+    <section class="display">
+      <div id="expression" class="expression"></div>
+      <div id="result" class="result" aria-live="polite">0</div>
+    </section>
+
+    <section class="keys">
+      <button class="key utility" data-action="clear">AC</button>
+      <button class="key utility" data-action="sign">+/−</button>
+      <button class="key utility" data-action="percent">%</button>
+      <button class="key operator" data-operator="÷">÷</button>
+
+      <button class="key" data-number="7">7</button>
+      <button class="key" data-number="8">8</button>
+      <button class="key" data-number="9">9</button>
+      <button class="key operator" data-operator="×">×</button>
+
+      <button class="key" data-number="4">4</button>
+      <button class="key" data-number="5">5</button>
+      <button class="key" data-number="6">6</button>
+      <button class="key operator" data-operator="−">−</button>
+
+      <button class="key" data-number="1">1</button>
+      <button class="key" data-number="2">2</button>
+      <button class="key" data-number="3">3</button>
+      <button class="key operator" data-operator="+">+</button>
+
+      <button class="key zero" data-number="0">0</button>
+      <button class="key" data-action="decimal">.</button>
+      <button class="key equals" data-action="equals">=</button>
+    </section>
+
+    <footer>
+      <span>ANDROID CALCULATOR</span>
+      <span>MADE WITH VS CODE</span>
+    </footer>
+  </main>
+
+  <div id="historyPanel" class="history-panel hidden">
+    <div class="history-header">
+      <h2>History</h2>
+      <button id="closeHistory">✕</button>
+    </div>
+    <div id="historyList" class="history-list">
+      <p class="empty-history">No calculations yet</p>
+    </div>
+    <button id="clearHistory" class="clear-history">Clear history</button>
+  </div>
+
+  <script src="script.js"></script>
+  <div class="creator-name">Made by Atharva</div>
+</body>
+</html>

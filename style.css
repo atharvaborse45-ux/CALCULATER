@@ -1,0 +1,283 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background: #090a0d;
+  color: white;
+  font-family: "Segoe UI", Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 420px;
+  min-height: 680px;
+  background: #141519;
+  border: 1px solid #292a30;
+  border-radius: 32px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  background: #b8f36b;
+  color: #17220c;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.brand h1 {
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.brand p {
+  font-size: 12px;
+  color: #888b96;
+  margin-top: 3px;
+}
+
+.history-button {
+  border: 1px solid #34353d;
+  color: white;
+  background: #222329;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.display {
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 22px 3px 28px;
+  overflow: hidden;
+}
+
+.expression {
+  color: #858894;
+  font-size: 20px;
+  min-height: 30px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.result {
+  font-size: clamp(44px, 12vw, 66px);
+  font-weight: 400;
+  letter-spacing: -2px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.key {
+  height: 68px;
+  border: none;
+  border-radius: 23px;
+  background: #25262c;
+  color: #f4f4f5;
+  font-size: 25px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform .08s, background .15s;
+}
+
+.key:active {
+  transform: scale(.94);
+  background: #41434b;
+}
+
+.utility {
+  background: #33363b;
+  color: #c9f58c;
+  font-size: 19px;
+}
+
+.operator {
+  background: #303c29;
+  color: #c6f58c;
+  font-size: 29px;
+}
+
+.operator.active {
+  background: #c5f58a;
+  color: #18220e;
+}
+
+.equals {
+  background: #c5f58a;
+  color: #17220e;
+  font-size: 30px;
+}
+
+.equals:active {
+  background: #e0ffb7;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  color: #656873;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.history-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #15161b;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-header h2 {
+  font-size: 25px;
+}
+
+.history-header button {
+  border: 0;
+  background: #303139;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.history-list {
+  margin-top: 25px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.history-item {
+  padding: 17px 12px;
+  border-bottom: 1px solid #33343b;
+  text-align: right;
+}
+
+.history-item .old-expression {
+  color: #8c8e98;
+  font-size: 14px;
+}
+
+.history-item .old-result {
+  color: #c5f58a;
+  font-size: 24px;
+  margin-top: 5px;
+}
+
+.empty-history {
+  color: #858894;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.clear-history {
+  border: 0;
+  background: #303c29;
+  color: #c5f58a;
+  border-radius: 18px;
+  padding: 15px;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+@media (max-width: 380px) {
+  .calculator {
+    padding: 17px;
+    min-height: 620px;
+  }
+
+  .key {
+    height: 61px;
+    border-radius: 19px;
+  }
+
+  .keys {
+    gap: 9px;
+  }
+}
+
+@media (max-height: 720px) {
+  body {
+    padding: 8px;
+  }
+
+  .calculator {
+    min-height: 0;
+    padding: 17px;
+  }
+
+  .display {
+    min-height: 145px;
+  }
+
+  .key {
+    height: 58px;
+  }
+}
+.creator-name {
+    position: fixed;
+    bottom: 12px;
+    right: 15px;
+    color: #888;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    opacity: 0.8;
+}

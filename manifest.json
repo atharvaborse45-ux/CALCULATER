@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "Android Calculator",
+  "short_name": "Calculator",
+  "description": "A simple modern dark calculator",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090a0d",
+  "theme_color": "#101114",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
